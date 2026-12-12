@@ -1,23 +1,13 @@
 import { ArrowLeft, ArrowRight, ArrowUpRight, X } from 'lucide-react';
 import { useEffect } from 'react';
-import { PROJECTS, type ProjectItem } from '../data/portfolioData';
+import { PROJECTS } from '../data/portfolioData';
 import { ArchitectureBlueprint } from './ArchitectureBlueprint';
 import { ProjectCardVisual } from './ProjectCardVisual';
 
-interface ProjectModalProps {
-  project: ProjectItem | null;
-  onClose: () => void;
-  onNavigate: (project: ProjectItem) => void;
-}
-
-export function ProjectModal({
-  project,
-  onClose,
-  onNavigate,
-}: ProjectModalProps) {
+export function ProjectModal({ project, onClose, onNavigate }) {
   useEffect(() => {
     if (!project) return;
-    const handleKeyDown = (event: KeyboardEvent) => {
+    const handleKeyDown = (event) => {
       if (event.key === 'Escape') {
         onClose();
       }

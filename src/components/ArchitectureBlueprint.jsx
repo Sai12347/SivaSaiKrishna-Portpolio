@@ -1,18 +1,8 @@
 import { ArrowUpRight } from 'lucide-react';
 import { useState } from 'react';
-import {
-  SYSTEM_BLUEPRINTS,
-  type ArchitectureNode,
-  type SystemBlueprint,
-} from '../data/portfolioData';
+import { SYSTEM_BLUEPRINTS } from '../data/portfolioData';
 
-interface ArchitectureBlueprintProps {
-  initialBlueprintId?: string;
-  allowSwitching?: boolean;
-  onInspectProject?: (projectId: string) => void;
-}
-
-function getNodeCenter(node: ArchitectureNode) {
+function getNodeCenter(node) {
   return {
     cx: node.x + node.w / 2,
     cy: node.y + node.h / 2,
@@ -23,15 +13,13 @@ export function ArchitectureBlueprint({
   initialBlueprintId = 'codesystem',
   allowSwitching = true,
   onInspectProject,
-}: ArchitectureBlueprintProps) {
-  const [activeId, setActiveId] = useState<string>(initialBlueprintId);
+}) {
+  const [activeId, setActiveId] = useState(initialBlueprintId);
 
-  const blueprint: SystemBlueprint =
+  const blueprint =
     SYSTEM_BLUEPRINTS.find((b) => b.id === activeId) ?? SYSTEM_BLUEPRINTS[0];
 
-  const [selectedNodeByBlueprint, setSelectedNodeByBlueprint] = useState<
-    Record<string, string>
-  >({
+  const [selectedNodeByBlueprint, setSelectedNodeByBlueprint] = useState({
     codesystem: 'spring',
     infoquest: 'dynamo',
     'bank-portfolio': 'procs',
@@ -42,7 +30,7 @@ export function ArchitectureBlueprint({
   const activeNode =
     blueprint.nodes.find((n) => n.id === activeNodeId) ?? blueprint.nodes[0];
 
-  const handleSelectNode = (nodeId: string) => {
+  const handleSelectNode = (nodeId) => {
     setSelectedNodeByBlueprint((prev) => ({
       ...prev,
       [blueprint.id]: nodeId,

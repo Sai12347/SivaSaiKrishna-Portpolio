@@ -1,30 +1,21 @@
 import { ArrowUpRight } from 'lucide-react';
 import { useState } from 'react';
-import {
-  PROJECTS,
-  SKILL_GROUPS,
-  type ProjectItem,
-  type SkillDomain,
-} from '../data/portfolioData';
+import { PROJECTS, SKILL_GROUPS } from '../data/portfolioData';
 import {
   filterSkillGroups,
   getProjectsUsingSkill,
 } from '../utils/portfolioLogic';
 
-interface SkillsSectionProps {
-  onSelectProject: (project: ProjectItem) => void;
-}
-
-const DOMAIN_TABS: { id: SkillDomain; label: string }[] = [
+const DOMAIN_TABS = [
   { id: 'all', label: 'All Domains' },
   { id: 'core', label: 'Core & CS' },
   { id: 'backend-data', label: 'Backend & Data' },
   { id: 'cloud-testing', label: 'Cloud, DevOps & Testing' },
 ];
 
-export function SkillsSection({ onSelectProject }: SkillsSectionProps) {
-  const [domain, setDomain] = useState<SkillDomain>('all');
-  const [selectedSkill, setSelectedSkill] = useState<string>('Java (Primary)');
+export function SkillsSection({ onSelectProject }) {
+  const [domain, setDomain] = useState('all');
+  const [selectedSkill, setSelectedSkill] = useState('Java (Primary)');
 
   const visibleGroups = filterSkillGroups(SKILL_GROUPS, domain);
   const relatedProjects = getProjectsUsingSkill(PROJECTS, selectedSkill);

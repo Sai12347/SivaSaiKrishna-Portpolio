@@ -1,82 +1,3 @@
-export type ProjectCategory = 'all' | 'fullstack' | 'backend' | 'cloud';
-
-export type SkillDomain = 'all' | 'core' | 'backend-data' | 'cloud-testing';
-
-export interface ArchitectureNode {
-  id: string;
-  label: string;
-  layer: string;
-  detail: string;
-  tech: string;
-  x: number;
-  y: number;
-  w: number;
-  h: number;
-}
-
-export interface ArchitectureEdge {
-  from: string;
-  to: string;
-  label?: string;
-}
-
-export interface SystemBlueprint {
-  id: string;
-  projectId: string;
-  shortName: string;
-  title: string;
-  caption: string;
-  nodes: ArchitectureNode[];
-  edges: ArchitectureEdge[];
-}
-
-export interface ProjectItem {
-  id: string;
-  index: string;
-  title: string;
-  subtitle: string;
-  category: Exclude<ProjectCategory, 'all'>;
-  categoryLabel: string;
-  featured: boolean;
-  summary: string;
-  impactMetric: string;
-  stack: string[];
-  highlights: string[];
-  engineeringFocus: {
-    architecture: string;
-    reliability: string;
-    outcome: string;
-  };
-  githubUrl: string;
-  blueprintId?: string;
-}
-
-export interface SkillGroup {
-  id: string;
-  index: string;
-  title: string;
-  domain: Exclude<SkillDomain, 'all'>;
-  summary: string;
-  items: string[];
-}
-
-export interface ExperienceItem {
-  role: string;
-  organization: string;
-  period: string;
-  type: string;
-  highlights: string[];
-}
-
-export interface EducationItem {
-  institution: string;
-  location: string;
-  degree: string;
-  period: string;
-  cgpa: string;
-  coursework: string[];
-}
-
 export const RESUME_PDF_PATH =
   '/assets/aistudio/SivaSaiKrishna_Amazon_Resume_a2ba6f40.pdf';
 
@@ -122,7 +43,7 @@ export const PROOF_METRICS = [
   },
 ];
 
-export const SYSTEM_BLUEPRINTS: SystemBlueprint[] = [
+export const SYSTEM_BLUEPRINTS = [
   {
     id: 'codesystem',
     projectId: 'codesystem',
@@ -342,7 +263,7 @@ export const SYSTEM_BLUEPRINTS: SystemBlueprint[] = [
   },
 ];
 
-export const PROJECTS: ProjectItem[] = [
+export const PROJECTS = [
   {
     id: 'codesystem',
     index: '01',
@@ -470,7 +391,7 @@ export const PROJECTS: ProjectItem[] = [
   },
 ];
 
-export const SKILL_GROUPS: SkillGroup[] = [
+export const SKILL_GROUPS = [
   {
     id: 'languages',
     index: '01',
@@ -529,7 +450,7 @@ export const SKILL_GROUPS: SkillGroup[] = [
   },
 ];
 
-export const EXPERIENCE: ExperienceItem[] = [
+export const EXPERIENCE = [
   {
     role: 'Java Full Stack Trainee',
     organization: 'Codegnan IT Solutions',
@@ -542,7 +463,7 @@ export const EXPERIENCE: ExperienceItem[] = [
   },
 ];
 
-export const EDUCATION: EducationItem = {
+export const EDUCATION = {
   institution: 'Vellore Institute of Technology (VIT-AP)',
   location: 'Andhra Pradesh, India',
   degree: 'Integrated M.Tech in Software Engineering',

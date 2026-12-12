@@ -2,10 +2,6 @@ import { Menu, X } from 'lucide-react';
 import { useState } from 'react';
 import { PROFILE } from '../data/portfolioData';
 
-interface TopNavProps {
-  onOpenResume: () => void;
-}
-
 const NAV_LINKS = [
   { href: '#projects', label: 'Projects' },
   { href: '#skills', label: 'Skills' },
@@ -13,7 +9,7 @@ const NAV_LINKS = [
   { href: '#contact', label: 'Contact' },
 ];
 
-export function TopNav({ onOpenResume }: TopNavProps) {
+export function TopNav({ onOpenResume }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   return (

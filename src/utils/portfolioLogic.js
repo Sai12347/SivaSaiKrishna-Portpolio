@@ -1,29 +1,4 @@
-import type {
-  ProjectCategory,
-  ProjectItem,
-  SkillDomain,
-  SkillGroup,
-} from '../data/portfolioData';
-
-export interface ContactFormValues {
-  name: string;
-  email: string;
-  subject: string;
-  message: string;
-}
-
-export interface ContactFormErrors {
-  name?: string;
-  email?: string;
-  subject?: string;
-  message?: string;
-}
-
-export function filterProjects(
-  projects: ProjectItem[],
-  category: ProjectCategory,
-  query: string,
-): ProjectItem[] {
+export function filterProjects(projects, category, query) {
   const normalizedQuery = query.trim().toLowerCase();
 
   return projects.filter((project) => {
@@ -51,17 +26,14 @@ export function filterProjects(
   });
 }
 
-export function filterSkillGroups(
-  groups: SkillGroup[],
-  domain: SkillDomain,
-): SkillGroup[] {
+export function filterSkillGroups(groups, domain) {
   if (domain === 'all') {
     return groups;
   }
   return groups.filter((group) => group.domain === domain);
 }
 
-const SKILL_KEYWORDS: Record<string, string[]> = {
+const SKILL_KEYWORDS = {
   'java (primary)': ['java'],
   'restful apis': ['rest'],
   'jwt authentication': ['jwt', 'authentication', 'spring security'],
@@ -72,16 +44,13 @@ const SKILL_KEYWORDS: Record<string, string[]> = {
   'query optimization': ['query optimization', 'mysql'],
   'aws s3': ['s3'],
   'aws dynamodb': ['dynamodb'],
-  'docker': ['docker'],
+  docker: ['docker'],
   'docker compose': ['docker'],
   'git & github': ['github'],
   'github actions (ci)': ['github actions'],
 };
 
-export function getProjectsUsingSkill(
-  projects: ProjectItem[],
-  skillLabel: string,
-): ProjectItem[] {
+export function getProjectsUsingSkill(projects, skillLabel) {
   const normalized = skillLabel.trim().toLowerCase();
   if (!normalized) {
     return [];
@@ -105,8 +74,8 @@ export function getProjectsUsingSkill(
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
-export function validateContactForm(values: ContactFormValues): ContactFormErrors {
-  const errors: ContactFormErrors = {};
+export function validateContactForm(values) {
+  const errors = {};
 
   if (!values.name.trim()) {
     errors.name = 'Please enter your name.';
@@ -134,10 +103,7 @@ export function validateContactForm(values: ContactFormValues): ContactFormError
   return errors;
 }
 
-export function buildMailtoHref(
-  recipientEmail: string,
-  values: ContactFormValues,
-): string {
+export function buildMailtoHref(recipientEmail, values) {
   const subject = encodeURIComponent(values.subject.trim());
   const body = encodeURIComponent(
     `Hi Siva Sai Krishna,\n\n${values.message.trim()}\n\n— ${values.name.trim()} (${values.email.trim()})`,

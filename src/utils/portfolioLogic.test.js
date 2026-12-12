@@ -1,13 +1,13 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { PROJECTS, SKILL_GROUPS } from '../data/portfolioData';
+import { PROJECTS, SKILL_GROUPS } from '../data/portfolioData.js';
 import {
   buildMailtoHref,
   filterProjects,
   filterSkillGroups,
   getProjectsUsingSkill,
   validateContactForm,
-} from './portfolioLogic';
+} from './portfolioLogic.js';
 
 test('filterProjects returns all projects when category is all and query is empty', () => {
   const result = filterProjects(PROJECTS, 'all', '');

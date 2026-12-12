@@ -1,8 +1,4 @@
-interface ProjectCardVisualProps {
-  projectId: string;
-}
-
-export function ProjectCardVisual({ projectId }: ProjectCardVisualProps) {
+export function ProjectCardVisual({ projectId }) {
   if (projectId === 'codesystem') {
     return (
       <div className="overflow-hidden rounded-xl border border-[#1E222B] bg-[#07090D] p-4">

@@ -10,12 +10,7 @@ import { ProjectsSection } from './components/ProjectsSection';
 import { ResumeModal } from './components/ResumeModal';
 import { SkillsSection } from './components/SkillsSection';
 import { TopNav } from './components/TopNav';
-import {
-  PROFILE,
-  PROJECTS,
-  PROOF_METRICS,
-  type ProjectItem,
-} from './data/portfolioData';
+import { PROFILE, PROJECTS, PROOF_METRICS } from './data/portfolioData';
 
 const MARQUEE_ITEMS = [
   'Java 21 & Spring Boot',
@@ -29,10 +24,10 @@ const MARQUEE_ITEMS = [
 ];
 
 export default function App() {
-  const [activeProject, setActiveProject] = useState<ProjectItem | null>(null);
+  const [activeProject, setActiveProject] = useState(null);
   const [resumeOpen, setResumeOpen] = useState(false);
 
-  const handleInspectProjectById = (projectId: string) => {
+  const handleInspectProjectById = (projectId) => {
     const found = PROJECTS.find((p) => p.id === projectId);
     if (found) {
       setActiveProject(found);

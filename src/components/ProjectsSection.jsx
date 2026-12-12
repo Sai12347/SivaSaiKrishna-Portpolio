@@ -1,26 +1,18 @@
 import { ArrowUpRight, Search, X } from 'lucide-react';
 import { useState } from 'react';
-import {
-  PROJECTS,
-  type ProjectCategory,
-  type ProjectItem,
-} from '../data/portfolioData';
+import { PROJECTS } from '../data/portfolioData';
 import { filterProjects } from '../utils/portfolioLogic';
 import { ProjectCardVisual } from './ProjectCardVisual';
 
-interface ProjectsSectionProps {
-  onSelectProject: (project: ProjectItem) => void;
-}
-
-const FILTER_OPTIONS: { id: ProjectCategory; label: string }[] = [
+const FILTER_OPTIONS = [
   { id: 'all', label: 'All Systems' },
   { id: 'fullstack', label: 'Full-Stack' },
   { id: 'backend', label: 'Backend & Data' },
   { id: 'cloud', label: 'Cloud & APIs' },
 ];
 
-export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
-  const [category, setCategory] = useState<ProjectCategory>('all');
+export function ProjectsSection({ onSelectProject }) {
+  const [category, setCategory] = useState('all');
   const [query, setQuery] = useState('');
 
   const filtered = filterProjects(PROJECTS, category, query);

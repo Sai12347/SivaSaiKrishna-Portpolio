@@ -9,17 +9,12 @@ import {
   SKILL_GROUPS,
 } from '../data/portfolioData';
 
-interface ResumeModalProps {
-  isOpen: boolean;
-  onClose: () => void;
-}
-
-export function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
-  const [viewMode, setViewMode] = useState<'pdf' | 'summary'>('pdf');
+export function ResumeModal({ isOpen, onClose }) {
+  const [viewMode, setViewMode] = useState('pdf');
 
   useEffect(() => {
     if (!isOpen) return;
-    const handleKeyDown = (event: KeyboardEvent) => {
+    const handleKeyDown = (event) => {
       if (event.key === 'Escape') {
         onClose();
       }

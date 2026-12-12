@@ -1,29 +1,22 @@
 import { ArrowUpRight, Check, Copy, Download, Send } from 'lucide-react';
-import { useState, type FormEvent } from 'react';
+import { useState } from 'react';
 import { PROFILE, RESUME_PDF_PATH } from '../data/portfolioData';
 import {
   buildMailtoHref,
   validateContactForm,
-  type ContactFormErrors,
-  type ContactFormValues,
 } from '../utils/portfolioLogic';
 
-interface ContactSectionProps {
-  onOpenResume: () => void;
-}
-
-const INITIAL_VALUES: ContactFormValues = {
+const INITIAL_VALUES = {
   name: '',
   email: '',
   subject: '',
   message: '',
 };
 
-export function ContactSection({ onOpenResume }: ContactSectionProps) {
-  const [values, setValues] = useState<ContactFormValues>(INITIAL_VALUES);
-  const [errors, setErrors] = useState<ContactFormErrors>({});
-  const [submittedValues, setSubmittedValues] =
-    useState<ContactFormValues | null>(null);
+export function ContactSection({ onOpenResume }) {
+  const [values, setValues] = useState(INITIAL_VALUES);
+  const [errors, setErrors] = useState({});
+  const [submittedValues, setSubmittedValues] = useState(null);
   const [copiedEmail, setCopiedEmail] = useState(false);
 
   const handleCopyEmail = async () => {
@@ -37,14 +30,14 @@ export function ContactSection({ onOpenResume }: ContactSectionProps) {
     }
   };
 
-  const handleChange = (field: keyof ContactFormValues, value: string) => {
+  const handleChange = (field, value) => {
     setValues((prev) => ({ ...prev, [field]: value }));
     if (errors[field]) {
       setErrors((prev) => ({ ...prev, [field]: undefined }));
     }
   };
 
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = (event) => {
     event.preventDefault();
     const validationErrors = validateContactForm(values);
     if (Object.keys(validationErrors).length > 0) {
