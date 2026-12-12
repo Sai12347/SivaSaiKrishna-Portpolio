@@ -36,23 +36,23 @@ export function ResumeModal({ isOpen, onClose }) {
       role="dialog"
       aria-modal="true"
       aria-labelledby="resume-modal-title"
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm sm:p-6"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/45 p-4 backdrop-blur-md sm:p-6"
       onClick={onClose}
     >
       <div
-        className="flex max-h-[92vh] w-full max-w-4xl flex-col overflow-hidden rounded-2xl border border-[#262C38] bg-[#0B0E14] shadow-2xl"
+        className="flex max-h-[92vh] w-full max-w-4xl flex-col overflow-hidden rounded-[28px] bg-white shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Modal Header */}
-        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#1E222B] px-6 py-4">
+        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E8E8ED] px-6 py-4">
           <div>
             <h2
               id="resume-modal-title"
-              className="font-display text-2xl font-semibold text-[#F5F4F0]"
+              className="font-display text-xl font-semibold text-[#1D1D1F]"
             >
               {PROFILE.fullName} — Resume
             </h2>
-            <p className="text-xs text-[#9AA1B2]">
+            <p className="text-xs text-[#6E6E73]">
               {PROFILE.location} · {PROFILE.email}
             </p>
           </div>
@@ -62,16 +62,16 @@ export function ResumeModal({ isOpen, onClose }) {
             <div
               role="group"
               aria-label="Resume view format"
-              className="inline-flex rounded-lg border border-[#1E222B] bg-[#07090D] p-1"
+              className="inline-flex rounded-full bg-[#F5F5F7] p-1"
             >
               <button
                 type="button"
                 aria-pressed={viewMode === 'pdf'}
                 onClick={() => setViewMode('pdf')}
-                className={`rounded-md px-3 py-1.5 text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                className={`rounded-full px-3.5 py-1.5 text-xs font-medium transition-all whitespace-nowrap shrink-0 cursor-pointer ${
                   viewMode === 'pdf'
-                    ? 'bg-[#1D222E] text-[#F5F4F0]'
-                    : 'text-[#8E95A5] hover:text-[#F5F4F0]'
+                    ? 'bg-white text-[#1D1D1F] shadow-sm font-semibold'
+                    : 'text-[#515154] hover:text-[#1D1D1F]'
                 }`}
               >
                 PDF Document
@@ -80,10 +80,10 @@ export function ResumeModal({ isOpen, onClose }) {
                 type="button"
                 aria-pressed={viewMode === 'summary'}
                 onClick={() => setViewMode('summary')}
-                className={`rounded-md px-3 py-1.5 text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                className={`rounded-full px-3.5 py-1.5 text-xs font-medium transition-all whitespace-nowrap shrink-0 cursor-pointer ${
                   viewMode === 'summary'
-                    ? 'bg-[#1D222E] text-[#F5F4F0]'
-                    : 'text-[#8E95A5] hover:text-[#F5F4F0]'
+                    ? 'bg-white text-[#1D1D1F] shadow-sm font-semibold'
+                    : 'text-[#515154] hover:text-[#1D1D1F]'
                 }`}
               >
                 Readable Text
@@ -93,7 +93,7 @@ export function ResumeModal({ isOpen, onClose }) {
             <a
               href={RESUME_PDF_PATH}
               download="Chenchu_Siva_Sai_Krishna_Resume.pdf"
-              className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg bg-[#F2B705] px-3.5 py-2 text-xs font-semibold text-[#090A0D] transition-colors hover:bg-[#FACC15] whitespace-nowrap shrink-0"
+              className="inline-flex min-h-[38px] items-center gap-1.5 rounded-full bg-[#0071E3] px-4 py-2 text-xs font-medium text-white transition-colors hover:bg-[#0077ED] whitespace-nowrap shrink-0"
             >
               <Download className="h-3.5 w-3.5" aria-hidden="true" />
               Download PDF
@@ -104,7 +104,7 @@ export function ResumeModal({ isOpen, onClose }) {
               target="_blank"
               rel="noreferrer"
               aria-label="Open Resume PDF in new tab"
-              className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#282F3D] bg-[#121620] text-[#D6D9E0] transition-colors hover:border-[#F2B705] hover:text-[#F2B705]"
+              className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#F5F5F7] text-[#1D1D1F] transition-colors hover:bg-[#E8E8ED]"
             >
               <ExternalLink className="h-4 w-4" />
             </a>
@@ -113,7 +113,7 @@ export function ResumeModal({ isOpen, onClose }) {
               type="button"
               onClick={onClose}
               aria-label="Close resume modal"
-              className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#282F3D] bg-[#121620] text-[#F5F4F0] transition-colors hover:border-[#F2B705] hover:text-[#F2B705] cursor-pointer"
+              className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#F5F5F7] text-[#1D1D1F] transition-colors hover:bg-[#E8E8ED] cursor-pointer"
             >
               <X className="h-4 w-4" />
             </button>
@@ -121,7 +121,7 @@ export function ResumeModal({ isOpen, onClose }) {
         </div>
 
         {/* Modal Body */}
-        <div className="flex-1 overflow-y-auto bg-[#07090D]">
+        <div className="flex-1 overflow-y-auto bg-[#F5F5F7]">
           {viewMode === 'pdf' ? (
             <div className="h-[72vh] w-full">
               <iframe
@@ -131,37 +131,37 @@ export function ResumeModal({ isOpen, onClose }) {
               />
             </div>
           ) : (
-            <div className="mx-auto max-w-3xl space-y-6 bg-[#0B0E14] p-6 text-sm leading-relaxed text-[#C2C7D2] sm:p-8">
-              <div className="border-b border-[#1E222B] pb-4">
-                <h3 className="font-display text-3xl font-semibold text-[#F5F4F0]">
+            <div className="mx-auto max-w-3xl space-y-6 bg-white p-6 text-sm leading-relaxed text-[#424245] sm:p-8">
+              <div className="border-b border-[#E8E8ED] pb-4">
+                <h3 className="font-display text-2xl font-semibold text-[#1D1D1F]">
                   {PROFILE.fullName}
                 </h3>
-                <p className="mt-1 text-xs text-[#9AA1B2]">
+                <p className="mt-1 text-xs text-[#6E6E73]">
                   {PROFILE.location} · {PROFILE.phone} · {PROFILE.email} · {PROFILE.githubDisplay}
                 </p>
                 <p className="mt-3">{PROFILE.summary}</p>
               </div>
 
               <div>
-                <h4 className="font-display text-lg font-semibold text-[#F2B705]">
+                <h4 className="font-display text-base font-semibold text-[#0071E3]">
                   Education
                 </h4>
-                <p className="mt-1 font-medium text-[#F5F4F0]">
+                <p className="mt-1 font-semibold text-[#1D1D1F]">
                   {EDUCATION.institution} — {EDUCATION.degree} ({EDUCATION.period})
                 </p>
-                <p className="text-xs text-[#9AA1B2]">
+                <p className="text-xs text-[#6E6E73]">
                   CGPA: {EDUCATION.cgpa} · Coursework: {EDUCATION.coursework.join(', ')}
                 </p>
               </div>
 
               <div>
-                <h4 className="font-display text-lg font-semibold text-[#F2B705]">
+                <h4 className="font-display text-base font-semibold text-[#0071E3]">
                   Technical Skills
                 </h4>
                 <ul className="mt-2 space-y-1.5 text-xs">
                   {SKILL_GROUPS.map((group) => (
                     <li key={group.id}>
-                      <span className="font-semibold text-[#F5F4F0]">
+                      <span className="font-semibold text-[#1D1D1F]">
                         {group.title}:{' '}
                       </span>
                       <span>{group.items.join(', ')}</span>
@@ -171,16 +171,16 @@ export function ResumeModal({ isOpen, onClose }) {
               </div>
 
               <div>
-                <h4 className="font-display text-lg font-semibold text-[#F2B705]">
+                <h4 className="font-display text-base font-semibold text-[#0071E3]">
                   Projects
                 </h4>
                 <div className="mt-2 space-y-4">
                   {PROJECTS.map((project) => (
                     <div key={project.id}>
-                      <p className="font-semibold text-[#F5F4F0]">
+                      <p className="font-semibold text-[#1D1D1F]">
                         {project.title}
                       </p>
-                      <p className="text-xs text-[#9AA1B2]">
+                      <p className="text-xs text-[#6E6E73]">
                         {project.stack.join(' · ')}
                       </p>
                       <ul className="mt-1.5 list-disc space-y-1 pl-5 text-xs">
@@ -194,12 +194,12 @@ export function ResumeModal({ isOpen, onClose }) {
               </div>
 
               <div>
-                <h4 className="font-display text-lg font-semibold text-[#F2B705]">
+                <h4 className="font-display text-base font-semibold text-[#0071E3]">
                   Training
                 </h4>
                 {EXPERIENCE.map((exp) => (
                   <div key={exp.organization} className="mt-1.5">
-                    <p className="font-semibold text-[#F5F4F0]">
+                    <p className="font-semibold text-[#1D1D1F]">
                       {exp.role}, {exp.organization} ({exp.period})
                     </p>
                     <ul className="mt-1 list-disc space-y-1 pl-5 text-xs">

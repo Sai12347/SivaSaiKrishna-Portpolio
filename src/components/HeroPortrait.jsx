@@ -7,17 +7,17 @@ export function HeroPortrait() {
   return (
     <figure
       data-testid="hero-portrait"
-      className="relative flex h-full min-h-[420px] w-full flex-col overflow-hidden rounded-2xl border border-[#262B36] bg-[#0D1016] lg:min-h-[470px]"
+      className="relative flex h-full min-h-[420px] w-full flex-col overflow-hidden rounded-[28px] bg-[#E8E8ED] shadow-[0_24px_48px_-24px_rgba(0,0,0,0.22)] lg:min-h-[470px]"
     >
       {imageFailed ? (
-        <div className="flex h-full min-h-[420px] flex-1 flex-col items-center justify-center bg-gradient-to-b from-[#141822] to-[#080A0F] p-8 text-center">
-          <span className="font-display text-5xl font-semibold text-[#F2B705]">
+        <div className="flex h-full min-h-[420px] flex-1 flex-col items-center justify-center bg-[#F5F5F7] p-8 text-center">
+          <span className="font-display text-5xl font-semibold text-[#0071E3]">
             SK
           </span>
-          <p className="mt-3 text-sm font-medium text-[#F5F4F0]">
+          <p className="mt-3 text-sm font-semibold text-[#1D1D1F]">
             {PROFILE.fullName}
           </p>
-          <p className="mt-1 text-xs text-[#9AA1B2]">{PROFILE.role}</p>
+          <p className="mt-1 text-xs text-[#6E6E73]">{PROFILE.role}</p>
         </div>
       ) : (
         <img
@@ -25,26 +25,26 @@ export function HeroPortrait() {
           alt={`Editorial portrait of ${PROFILE.fullName}`}
           referrerPolicy="no-referrer"
           onError={() => setImageFailed(true)}
-          className="h-full w-full flex-1 object-cover object-[50%_18%] contrast-[1.03] saturate-[0.94]"
+          className="h-full w-full flex-1 object-cover object-[50%_18%]"
         />
       )}
 
-      {/* Measured contrast scrim for crisp bottom editorial caption */}
+      {/* Measured contrast scrim for crisp bottom caption */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-[#060709]/95 via-[#060709]/55 to-transparent"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-black/80 via-black/40 to-transparent"
       />
 
-      <figcaption className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-5 sm:p-6">
+      <figcaption className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-6">
         <div>
-          <p className="font-display text-2xl font-semibold leading-tight text-[#F5F4F0]">
+          <p className="font-display text-xl font-semibold leading-tight tracking-tight text-white">
             {PROFILE.fullName}
           </p>
-          <p className="mt-1 text-xs text-[#D6D9E0]">
+          <p className="mt-1 text-xs text-white/85">
             {PROFILE.role} · {PROFILE.location}
           </p>
         </div>
-        <span className="font-mono-tabular text-xs font-medium text-[#F2B705] whitespace-nowrap shrink-0">
+        <span className="font-mono-tabular text-xs font-medium text-white/90 whitespace-nowrap shrink-0">
           M.Tech ’26
         </span>
       </figcaption>

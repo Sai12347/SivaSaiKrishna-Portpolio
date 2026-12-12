@@ -40,30 +40,24 @@ export function ArchitectureBlueprint({
   return (
     <div
       data-testid="architecture-blueprint"
-      className="flex h-full flex-col justify-between rounded-2xl border border-[#232833] bg-[#0D1016] p-5 sm:p-6"
+      className="flex h-full flex-col justify-between rounded-[28px] border border-[#E5E5EA] bg-white p-6 shadow-[0_16px_40px_-28px_rgba(0,0,0,0.12)] sm:p-8"
     >
       {/* Blueprint Header & Switcher */}
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div className="min-w-0">
-          <p className="text-xs font-medium text-[#9AA1B2]">
+          <p className="text-xs font-medium text-[#6E6E73]">
             Interactive System Schematic
           </p>
-          {allowSwitching ? (
-            <h2 className="font-display text-2xl font-semibold tracking-tight text-[#F5F4F0] whitespace-nowrap">
-              {blueprint.title}
-            </h2>
-          ) : (
-            <h3 className="font-display text-2xl font-semibold tracking-tight text-[#F5F4F0] whitespace-nowrap">
-              {blueprint.title}
-            </h3>
-          )}
+          <h3 className="mt-0.5 font-display text-2xl font-semibold tracking-[-0.02em] text-[#1D1D1F] whitespace-nowrap">
+            {blueprint.title}
+          </h3>
         </div>
 
         {allowSwitching && (
           <div
             role="tablist"
             aria-label="System architecture selector"
-            className="inline-flex shrink-0 self-start rounded-lg border border-[#1E222B] bg-[#080A0E] p-1"
+            className="inline-flex shrink-0 self-start rounded-full bg-[#F5F5F7] p-1"
           >
             {SYSTEM_BLUEPRINTS.map((item) => {
               const isSelected = item.id === blueprint.id;
@@ -74,10 +68,10 @@ export function ArchitectureBlueprint({
                   role="tab"
                   aria-selected={isSelected}
                   onClick={() => setActiveId(item.id)}
-                  className={`rounded-md px-2.5 py-1.5 text-xs font-medium transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#F2B705] ${
+                  className={`rounded-full px-3.5 py-1.5 text-xs font-medium transition-all duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#0071E3] ${
                     isSelected
-                      ? 'bg-[#1D222E] text-[#F5F4F0]'
-                      : 'text-[#8E95A5] hover:text-[#F5F4F0]'
+                      ? 'bg-white text-[#1D1D1F] shadow-sm font-semibold'
+                      : 'text-[#515154] hover:text-[#1D1D1F]'
                   }`}
                 >
                   {item.shortName}
@@ -88,8 +82,8 @@ export function ArchitectureBlueprint({
         )}
       </div>
 
-      {/* Dark Cinema SVG Architectural Canvas */}
-      <div className="my-4 overflow-hidden rounded-xl border border-[#1D212B] bg-[#07090D] p-3">
+      {/* Crisp Daylight SVG Architectural Canvas */}
+      <div className="my-5 overflow-hidden rounded-[20px] border border-[#E5E5EA] bg-[#FAFAFC] p-3">
         <svg
           viewBox="0 0 564 236"
           role="img"
@@ -106,8 +100,8 @@ export function ArchitectureBlueprint({
               <path
                 d="M 20 0 L 0 0 0 20"
                 fill="none"
-                stroke="#151922"
-                strokeWidth="0.75"
+                stroke="#ECEEF2"
+                strokeWidth="0.8"
               />
             </pattern>
             <marker
@@ -119,7 +113,7 @@ export function ArchitectureBlueprint({
               markerHeight="6"
               orient="auto-start-reverse"
             >
-              <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#4B5565" />
+              <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#AEAEB2" />
             </marker>
             <marker
               id={`arrow-active-${blueprint.id}`}
@@ -130,7 +124,7 @@ export function ArchitectureBlueprint({
               markerHeight="6"
               orient="auto-start-reverse"
             >
-              <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#F2B705" />
+              <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#0071E3" />
             </marker>
           </defs>
 
@@ -138,7 +132,7 @@ export function ArchitectureBlueprint({
             width="564"
             height="236"
             fill={`url(#grid-${blueprint.id})`}
-            rx="8"
+            rx="10"
           />
 
           {/* Connection Edges */}
@@ -179,8 +173,8 @@ export function ArchitectureBlueprint({
                   y1={startY}
                   x2={endX}
                   y2={endY}
-                  stroke={isConnectedToActive ? '#F2B705' : '#323A4A'}
-                  strokeWidth={isConnectedToActive ? 1.8 : 1.25}
+                  stroke={isConnectedToActive ? '#0071E3' : '#C7C7CC'}
+                  strokeWidth={isConnectedToActive ? 1.85 : 1.25}
                   strokeDasharray={isConnectedToActive ? undefined : '4 3'}
                   markerEnd={
                     isConnectedToActive
@@ -195,8 +189,8 @@ export function ArchitectureBlueprint({
                       y={midY - 9}
                       width="56"
                       height="18"
-                      rx="4"
-                      fill="#07090D"
+                      rx="5"
+                      fill="#FAFAFC"
                     />
                     <text
                       x={midX}
@@ -204,7 +198,7 @@ export function ArchitectureBlueprint({
                       textAnchor="middle"
                       fontSize="9.5"
                       fontFamily="IBM Plex Mono, monospace"
-                      fill={isConnectedToActive ? '#F2B705' : '#8E95A5'}
+                      fill={isConnectedToActive ? '#0071E3' : '#6E6E73'}
                     >
                       {edge.label}
                     </text>
@@ -228,9 +222,9 @@ export function ArchitectureBlueprint({
                   y={node.y}
                   width={node.w}
                   height={node.h}
-                  rx="8"
-                  fill={isSelected ? '#1A170D' : '#10141C'}
-                  stroke={isSelected ? '#F2B705' : '#282F3D'}
+                  rx="10"
+                  fill={isSelected ? '#EEF6FF' : '#FFFFFF'}
+                  stroke={isSelected ? '#0071E3' : '#D2D2D7'}
                   strokeWidth={isSelected ? 1.75 : 1}
                 />
                 <text
@@ -239,7 +233,7 @@ export function ArchitectureBlueprint({
                   fontSize="11.5"
                   fontWeight="600"
                   fontFamily="Plus Jakarta Sans, sans-serif"
-                  fill={isSelected ? '#FEF3C7' : '#F5F4F0'}
+                  fill="#1D1D1F"
                 >
                   {node.label}
                 </text>
@@ -248,7 +242,7 @@ export function ArchitectureBlueprint({
                   y={node.y + 39}
                   fontSize="9.5"
                   fontFamily="IBM Plex Mono, monospace"
-                  fill={isSelected ? '#F2B705' : '#8E95A5'}
+                  fill={isSelected ? '#0071E3' : '#6E6E73'}
                 >
                   {node.layer}
                 </text>
@@ -259,7 +253,7 @@ export function ArchitectureBlueprint({
       </div>
 
       {/* Accessible Node Selector Buttons */}
-      <div className="mb-3 flex flex-wrap gap-1.5" aria-label="Select architecture component">
+      <div className="mb-4 flex flex-wrap gap-2" aria-label="Select architecture component">
         {blueprint.nodes.map((node) => {
           const isSelected = node.id === activeNode.id;
           return (
@@ -268,10 +262,10 @@ export function ArchitectureBlueprint({
               type="button"
               onClick={() => handleSelectNode(node.id)}
               aria-pressed={isSelected}
-              className={`rounded-md px-2.5 py-1.5 text-xs font-medium transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#F2B705] ${
+              className={`rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#0071E3] ${
                 isSelected
-                  ? 'bg-[#F2B705] text-[#090A0D] font-semibold'
-                  : 'bg-[#141821] text-[#B4B9C5] hover:bg-[#1D222E] hover:text-[#F5F4F0]'
+                  ? 'bg-[#0071E3] text-white font-semibold'
+                  : 'bg-[#F5F5F7] text-[#424245] hover:bg-[#E8E8ED] hover:text-[#1D1D1F]'
               }`}
             >
               {node.label}
@@ -283,27 +277,27 @@ export function ArchitectureBlueprint({
       {/* Active Node Inspection Panel */}
       <div
         data-testid="blueprint-inspector"
-        className="border-t border-[#1E222B] pt-3.5"
+        className="border-t border-[#E8E8ED] pt-4"
       >
         <div className="flex flex-wrap items-baseline justify-between gap-2">
-          <div className="flex flex-wrap items-center gap-2 text-xs text-[#9AA1B2]">
-            <span className="font-semibold text-[#F5F4F0]">{activeNode.label}</span>
+          <div className="flex flex-wrap items-center gap-2 text-xs text-[#6E6E73]">
+            <span className="font-semibold text-[#1D1D1F]">{activeNode.label}</span>
             <span aria-hidden="true">·</span>
-            <span className="font-mono-tabular text-[#F2B705]">{activeNode.tech}</span>
+            <span className="font-mono-tabular text-[#0071E3]">{activeNode.tech}</span>
           </div>
 
           {onInspectProject && (
             <button
               type="button"
               onClick={() => onInspectProject(blueprint.projectId)}
-              className="inline-flex items-center gap-1 text-xs font-medium text-[#F5F4F0] transition-colors hover:text-[#F2B705] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F2B705] whitespace-nowrap shrink-0 cursor-pointer"
+              className="inline-flex items-center gap-1 text-xs font-medium text-[#0071E3] transition-colors hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0071E3] whitespace-nowrap shrink-0 cursor-pointer"
             >
               Full case study
               <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
             </button>
           )}
         </div>
-        <p className="mt-1.5 text-sm leading-relaxed text-[#B4B9C5]">
+        <p className="mt-1.5 text-sm leading-relaxed text-[#424245]">
           {activeNode.detail}
         </p>
       </div>
