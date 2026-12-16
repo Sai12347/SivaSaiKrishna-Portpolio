@@ -1,29 +1,1629 @@
-<!doctype html>
-<html lang="en" class="scroll-smooth">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Chenchu Siva Sai Krishna — Software Engineer Portfolio</title>
-    <meta
-      name="description"
-      content="Frontend portfolio of Chenchu Siva Sai Krishna, Software Engineering graduate (Integrated M.Tech, VIT-AP) specializing in Java, Spring Boot, REST APIs, MySQL, AWS, Docker, and React/TypeScript."
-    />
-    <meta property="og:title" content="Chenchu Siva Sai Krishna — Software Engineer Portfolio" />
-    <meta
-      property="og:description"
-      content="Backend and full-stack software systems built with Java, Spring Boot, MySQL, AWS, Docker, and React/TypeScript."
-    />
-    <meta property="og:type" content="website" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap"
-      rel="stylesheet"
-    />
-  </head>
-  <body class="bg-white text-[#1D1D1F] antialiased selection:bg-[#0071E3]/15 selection:text-[#0071E3]">
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
-  </body>
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Chenchu Siva Sai Krishna — Director's Cut Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --bg: #040406;
+      --bg2: #0a0a0f;
+      --fg: #f4efe6;
+      --gold: #e6b86a;
+      --gold-dim: rgba(230, 184, 106, .35);
+      --red: #e5484d;
+      --cyan: #58c4dc;
+      --mut: #8e8c96;
+      --bar-h: 5.5vh;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; background: var(--bg); color: var(--fg); }
+    body {
+      background: var(--bg);
+      color: var(--fg);
+      font-family: 'Inter', system-ui, sans-serif;
+      overflow-x: hidden;
+      cursor: none;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; color: inherit; background: none; border: none; cursor: none; }
+
+    /* Background projector bokeh & film grain canvases */
+    #bg, #film {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      display: block;
+    }
+    #bg { z-index: -3; }
+    #film { z-index: 92; opacity: .28; mix-blend-mode: screen; }
+
+    /* Atmospheric cinema light cones & vignette */
+    .projector-beam {
+      position: fixed;
+      top: -20vh;
+      left: 50%;
+      width: 120vw;
+      height: 110vh;
+      transform: translateX(-50%);
+      background: radial-gradient(ellipse at 50% 0%, rgba(230, 184, 106, .13) 0%, rgba(229, 72, 77, .05) 36%, transparent 70%);
+      pointer-events: none;
+      z-index: -2;
+      animation: beamBreathe 10s ease-in-out infinite alternate;
+    }
+    @keyframes beamBreathe {
+      from { opacity: .65; transform: translateX(-50%) scale(1); }
+      to { opacity: 1; transform: translateX(-48%) scale(1.08); }
+    }
+    .vignette {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 90;
+      background: radial-gradient(ellipse at center, transparent 46%, rgba(0, 0, 0, .82) 100%);
+    }
+    .anamorphic-flare {
+      position: fixed;
+      top: 50%;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      pointer-events: none;
+      z-index: 88;
+      background: linear-gradient(90deg, transparent 0%, rgba(88, 196, 220, .0) 15%, rgba(88, 196, 220, .35) 45%, rgba(230, 184, 106, .55) 50%, rgba(88, 196, 220, .35) 55%, rgba(88, 196, 220, 0) 85%, transparent 100%);
+      filter: blur(1.5px);
+      opacity: .22;
+      transform: translateY(-50%);
+      transition: top .35s ease-out, opacity .35s ease-out;
+    }
+
+    /* Progress bar */
+    #prog {
+      position: fixed;
+      top: var(--bar-h);
+      left: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--red), var(--gold), var(--cyan));
+      box-shadow: 0 0 14px var(--gold);
+      z-index: 160;
+      width: 0;
+    }
+
+    /* 2.39:1 Letterbox Cinema Bars + Live Camera HUD */
+    .bars {
+      position: fixed;
+      left: 0;
+      right: 0;
+      height: var(--bar-h);
+      background: #020203;
+      z-index: 140;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 3.5vw;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .68rem;
+      letter-spacing: .2em;
+      color: #7c7a84;
+      text-transform: uppercase;
+      user-select: none;
+    }
+    .bars.t { top: 0; border-bottom: 1px solid rgba(255, 255, 255, .06); }
+    .bars.b { bottom: 0; border-top: 1px solid rgba(255, 255, 255, .06); }
+    .rec-dot {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--red);
+      box-shadow: 0 0 10px var(--red);
+      margin-right: .55rem;
+      animation: recBlink 1.2s steps(2) infinite;
+    }
+    @keyframes recBlink { 50% { opacity: .2; } }
+    .hud-group { display: flex; align-items: center; gap: 1.4rem; }
+    .hud-gold { color: var(--gold); }
+    .sound-btn {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .66rem;
+      letter-spacing: .18em;
+      color: var(--mut);
+      border: 1px solid rgba(255, 255, 255, .14);
+      padding: .22rem .65rem;
+      border-radius: 99px;
+      transition: .25s;
+    }
+    .sound-btn:hover, .sound-btn.on { color: var(--gold); border-color: var(--gold); }
+
+    /* SMPTE 35mm Countdown Preloader */
+    #loader {
+      position: fixed;
+      inset: 0;
+      z-index: 300;
+      pointer-events: auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    #loader .shutter {
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 50%;
+      background: #050507;
+      transition: transform 1.05s cubic-bezier(.77, 0, .18, 1);
+      z-index: 1;
+    }
+    #loader .shutter.top { top: 0; border-bottom: 1px solid rgba(230, 184, 106, .18); }
+    #loader .shutter.bot { bottom: 0; border-top: 1px solid rgba(230, 184, 106, .18); }
+    #loader.done { pointer-events: none; }
+    #loader.done .shutter.top { transform: translateY(-102%); }
+    #loader.done .shutter.bot { transform: translateY(102%); }
+    #loader.done .leader-core { opacity: 0; transform: scale(1.25); }
+    .leader-core {
+      position: relative;
+      z-index: 2;
+      width: min(320px, 72vw);
+      height: min(320px, 72vw);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: opacity .5s ease, transform .6s ease;
+    }
+    .leader-ring {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 2px solid rgba(230, 184, 106, .45);
+      box-shadow: inset 0 0 60px rgba(230, 184, 106, .08);
+    }
+    .leader-ring::before {
+      content: '';
+      position: absolute;
+      inset: 14%;
+      border-radius: 50%;
+      border: 1px solid rgba(244, 239, 230, .25);
+    }
+    .leader-sweep {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: conic-gradient(from 0deg, rgba(230, 184, 106, .35) 0deg, transparent 70deg, transparent 360deg);
+      animation: sweep .85s linear infinite;
+    }
+    @keyframes sweep { to { transform: rotate(360deg); } }
+    .leader-cross-h, .leader-cross-v {
+      position: absolute;
+      background: rgba(244, 239, 230, .2);
+    }
+    .leader-cross-h { width: 120%; height: 1px; }
+    .leader-cross-v { height: 120%; width: 1px; }
+    #count {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(6rem, 16vw, 10rem);
+      line-height: 1;
+      color: var(--fg);
+      text-shadow: 0 0 35px rgba(230, 184, 106, .45);
+      position: relative;
+      z-index: 3;
+    }
+    .leader-meta {
+      position: absolute;
+      bottom: -3.2rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .7rem;
+      letter-spacing: .32em;
+      color: var(--gold);
+      white-space: nowrap;
+    }
+    .skip-btn {
+      position: absolute;
+      bottom: -5.4rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .66rem;
+      letter-spacing: .25em;
+      color: var(--mut);
+      border-bottom: 1px solid rgba(255, 255, 255, .2);
+      padding-bottom: 2px;
+      cursor: pointer;
+    }
+    .skip-btn:hover { color: var(--fg); border-color: var(--gold); }
+
+    /* Custom Cinema Reticle Cursor */
+    #cur, #curd {
+      position: fixed;
+      top: 0;
+      left: 0;
+      border-radius: 50%;
+      pointer-events: none;
+      transform: translate(-50%, -50%);
+      z-index: 260;
+    }
+    #cur {
+      width: 38px;
+      height: 38px;
+      border: 1px solid rgba(230, 184, 106, .75);
+      transition: width .22s, height .22s, background .22s, border-color .22s;
+    }
+    #cur::before, #cur::after {
+      content: '';
+      position: absolute;
+      background: rgba(230, 184, 106, .55);
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+    }
+    #cur::before { width: 10px; height: 1px; }
+    #cur::after { width: 1px; height: 10px; }
+    #cur.big {
+      width: 60px;
+      height: 60px;
+      background: rgba(230, 184, 106, .12);
+      border-color: var(--fg);
+    }
+    #curd { width: 5px; height: 5px; background: var(--gold); box-shadow: 0 0 10px var(--gold); }
+
+    /* Navigation */
+    nav {
+      position: fixed;
+      top: calc(var(--bar-h) + .6rem);
+      left: 0;
+      right: 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: .9rem 4vw;
+      z-index: 120;
+      background: linear-gradient(180deg, rgba(4, 4, 6, .78), transparent);
+      backdrop-filter: blur(4px);
+    }
+    nav .logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.7rem;
+      letter-spacing: .22em;
+      display: flex;
+      align-items: center;
+      gap: .55rem;
+    }
+    nav .logo em {
+      font-style: normal;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .62rem;
+      color: var(--gold);
+      border: 1px solid var(--gold-dim);
+      padding: .15rem .45rem;
+      border-radius: 3px;
+      letter-spacing: .16em;
+    }
+    nav ul {
+      display: flex;
+      gap: 2.2rem;
+      list-style: none;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .72rem;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      color: #c6c3cc;
+    }
+    nav a { transition: color .25s; }
+    nav a:hover, nav a.active { color: var(--gold); }
+
+    /* Chapter Reel Navigation (Right Edge) */
+    .chapters {
+      position: fixed;
+      right: 1.8vw;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 125;
+      display: flex;
+      flex-direction: column;
+      gap: .85rem;
+    }
+    .chapters a {
+      display: flex;
+      align-items: center;
+      gap: .5rem;
+      justify-content: flex-end;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .62rem;
+      letter-spacing: .15em;
+      color: #5e5d66;
+      transition: .25s;
+    }
+    .chapters a i {
+      display: block;
+      width: 14px;
+      height: 2px;
+      background: #44434c;
+      transition: .25s;
+    }
+    .chapters a span { opacity: 0; transform: translateX(6px); transition: .25s; }
+    .chapters a:hover span, .chapters a.active span { opacity: 1; transform: none; color: var(--gold); }
+    .chapters a:hover i, .chapters a.active i { width: 28px; background: var(--gold); box-shadow: 0 0 10px var(--gold); }
+
+    /* Sections */
+    section {
+      min-height: 100vh;
+      padding: calc(var(--bar-h) + 8.5vh) 7vw calc(var(--bar-h) + 6vh);
+      position: relative;
+    }
+    .scene-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: .8rem;
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--gold);
+      letter-spacing: .32em;
+      font-size: .74rem;
+      text-transform: uppercase;
+      margin-bottom: 1.2rem;
+    }
+    .scene-tag::before {
+      content: '';
+      width: 28px;
+      height: 1px;
+      background: var(--gold);
+    }
+    h2 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(3.2rem, 8.5vw, 7.6rem);
+      line-height: .92;
+      margin-bottom: 2.8rem;
+      letter-spacing: .03em;
+      position: relative;
+    }
+    .serif-sub {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: clamp(1.1rem, 2vw, 1.55rem);
+      color: #c8c1b6;
+      font-weight: 400;
+      letter-spacing: .02em;
+    }
+
+    /* Rack-Focus Reveal Animation */
+    .rv {
+      opacity: 0;
+      transform: translateY(48px) scale(.97);
+      filter: blur(14px);
+      transition: opacity 1s cubic-bezier(.16, 1, .3, 1), transform 1s cubic-bezier(.16, 1, .3, 1), filter 1.1s cubic-bezier(.16, 1, .3, 1);
+    }
+    .rv.in {
+      opacity: 1;
+      transform: none;
+      filter: blur(0);
+    }
+
+    /* HERO / OPENING CREDITS */
+    #hero {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      perspective: 1100px;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.55fr 1fr;
+      gap: 4vw;
+      align-items: center;
+    }
+    .billing-top {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .72rem;
+      letter-spacing: .36em;
+      color: var(--gold);
+      text-transform: uppercase;
+      margin-bottom: 1.2rem;
+      display: flex;
+      align-items: center;
+      gap: .8rem;
+    }
+    .billing-top span.pill {
+      border: 1px solid rgba(230, 184, 106, .4);
+      padding: .2rem .6rem;
+      border-radius: 3px;
+      font-size: .64rem;
+      letter-spacing: .2em;
+    }
+    #hero h1 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(3.8rem, 9.8vw, 9.5rem);
+      line-height: .88;
+      letter-spacing: .02em;
+      transform-style: preserve-3d;
+      transition: transform .12s ease-out;
+    }
+    #hero h1 span.l { display: block; overflow: hidden; }
+    #hero h1 span.l i {
+      display: block;
+      font-style: normal;
+      transform: translateY(115%);
+      filter: blur(10px);
+      animation: titlePull 1.25s cubic-bezier(.16, 1, .3, 1) forwards;
+    }
+    .l:nth-child(1) i { animation-delay: 1.85s; }
+    .l:nth-child(2) i { animation-delay: 2.02s; }
+    @keyframes titlePull {
+      to { transform: none; filter: blur(0); }
+    }
+    .outline {
+      -webkit-text-stroke: 1.8px rgba(244, 239, 230, .92);
+      color: transparent;
+      text-shadow: 0 0 40px rgba(230, 184, 106, .16);
+    }
+    .chromatic { position: relative; display: inline-block; }
+    .chromatic:hover {
+      animation: chromaSplit .35s steps(2) 2;
+    }
+    @keyframes chromaSplit {
+      25% { text-shadow: 4px 0 var(--red), -4px 0 var(--cyan); }
+      50% { text-shadow: -4px 0 var(--red), 4px 0 var(--cyan); transform: translateX(2px); }
+    }
+    .role {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: clamp(.95rem, 1.7vw, 1.35rem);
+      margin-top: 1.5rem;
+      color: var(--gold);
+      min-height: 1.8em;
+      letter-spacing: .08em;
+    }
+    .role::after { content: '▌'; animation: bl 1s infinite; margin-left: 2px; }
+    @keyframes bl { 50% { opacity: 0; } }
+    .tag {
+      max-width: 600px;
+      color: #b4b0ba;
+      margin-top: 1rem;
+      line-height: 1.75;
+      font-weight: 300;
+      font-size: .98rem;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+    .cta-film {
+      position: relative;
+      overflow: hidden;
+      display: inline-flex;
+      align-items: center;
+      gap: .6rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .76rem;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      padding: .85rem 1.6rem;
+      border: 1px solid var(--gold);
+      border-radius: 4px;
+      background: rgba(230, 184, 106, .08);
+      color: var(--fg);
+      transition: .3s;
+    }
+    .cta-film.primary { background: var(--gold); color: #050507; font-weight: 600; }
+    .cta-film:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 30px rgba(230, 184, 106, .22);
+      background: var(--gold);
+      color: #050507;
+    }
+
+    /* Cinema Viewfinder Portrait */
+    .viewfinder {
+      position: relative;
+      justify-self: end;
+      width: min(100%, 350px);
+      padding: 14px;
+      background: linear-gradient(160deg, rgba(230, 184, 106, .14), rgba(10, 10, 15, .9));
+      border: 1px solid rgba(230, 184, 106, .28);
+      border-radius: 6px;
+      box-shadow: 0 35px 90px rgba(0, 0, 0, .82), 0 0 70px rgba(230, 184, 106, .12);
+      transform-style: preserve-3d;
+      animation: floatFrame 7s ease-in-out infinite alternate;
+    }
+    @keyframes floatFrame {
+      from { transform: translateY(0) rotate(-.5deg); }
+      to { transform: translateY(-14px) rotate(.8deg); }
+    }
+    .vf-corner {
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      border-color: var(--gold);
+      border-style: solid;
+      z-index: 4;
+      pointer-events: none;
+    }
+    .vf-tl { top: 6px; left: 6px; border-width: 2px 0 0 2px; }
+    .vf-tr { top: 6px; right: 6px; border-width: 2px 2px 0 0; }
+    .vf-bl { bottom: 6px; left: 6px; border-width: 0 0 2px 2px; }
+    .vf-br { bottom: 6px; right: 6px; border-width: 0 2px 2px 0; }
+    .vf-photo {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4/5;
+      overflow: hidden;
+      border-radius: 3px;
+      background: #0b0b0f;
+    }
+    .vf-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+      filter: contrast(1.12) saturate(.84) brightness(.94);
+      transition: transform .7s cubic-bezier(.16, 1, .3, 1), filter .6s;
+    }
+    .viewfinder:hover .vf-photo img {
+      filter: contrast(1.06) saturate(1.02) brightness(1);
+      transform: scale(1.04);
+    }
+    .vf-photo::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(4, 4, 6, .12) 0%, transparent 35%, rgba(4, 4, 6, .75) 100%);
+      pointer-events: none;
+    }
+    .vf-hud {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 10px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .64rem;
+      letter-spacing: .16em;
+      color: var(--mut);
+    }
+    .vf-hud b { color: var(--gold); font-weight: 500; }
+
+    .scroll-cue {
+      position: absolute;
+      bottom: calc(var(--bar-h) + 2.5vh);
+      right: 7vw;
+      writing-mode: vertical-rl;
+      font-family: 'JetBrains Mono', monospace;
+      letter-spacing: .38em;
+      font-size: .66rem;
+      color: var(--mut);
+    }
+    .scroll-cue::after {
+      content: '';
+      display: block;
+      width: 1px;
+      height: 58px;
+      background: linear-gradient(180deg, var(--gold), transparent);
+      margin: .8rem auto 0;
+      animation: scLine 2s infinite;
+    }
+    @keyframes scLine {
+      0% { transform: scaleY(0); transform-origin: top; }
+      50% { transform: scaleY(1); transform-origin: top; }
+      51% { transform-origin: bottom; }
+      100% { transform: scaleY(0); transform-origin: bottom; }
+    }
+
+    /* 35mm Sprocket Film Strip Marquee */
+    .filmstrip {
+      position: relative;
+      padding: 1.5rem 0;
+      margin: 1rem 0 2rem;
+      border-top: 1px solid rgba(230, 184, 106, .22);
+      border-bottom: 1px solid rgba(230, 184, 106, .22);
+      background: linear-gradient(90deg, #040406, #0b0b11 15%, #0b0b11 85%, #040406);
+      overflow: hidden;
+    }
+    .sprockets {
+      height: 10px;
+      background-image: repeating-linear-gradient(90deg, rgba(230, 184, 106, .26) 0 14px, transparent 14px 34px);
+      opacity: .55;
+    }
+    .marq {
+      overflow: hidden;
+      padding: .9rem 0;
+      display: grid;
+      gap: .85rem;
+    }
+    .marq div {
+      display: flex;
+      gap: 1.1rem;
+      white-space: nowrap;
+      width: max-content;
+      animation: mq 34s linear infinite;
+    }
+    .marq div.rev { animation-direction: reverse; animation-duration: 42s; }
+    .marq:hover div { animation-play-state: paused; }
+    .marq span {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .88rem;
+      letter-spacing: .12em;
+      padding: .65rem 1.35rem;
+      border: 1px solid rgba(255, 255, 255, .1);
+      border-radius: 4px;
+      background: rgba(15, 15, 22, .85);
+      color: var(--fg);
+      transition: .25s;
+    }
+    .marq span:hover {
+      background: var(--gold);
+      color: #050507;
+      border-color: var(--gold);
+      transform: scale(1.08);
+    }
+    .marq span i { font-style: normal; color: var(--gold); margin-right: .55rem; }
+    .marq span:hover i { color: #050507; }
+    @keyframes mq { to { transform: translateX(-50%); } }
+
+    /* ABOUT / PROLOGUE */
+    .about {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 5vw;
+      align-items: start;
+    }
+    .about-copy p {
+      font-size: 1.18rem;
+      line-height: 1.85;
+      font-weight: 300;
+      color: #d4cfc7;
+      margin-top: 1.2rem;
+    }
+    .stats { display: grid; gap: 1.6rem; }
+    .stat {
+      border-left: 2px solid var(--gold);
+      padding: .4rem 0 .4rem 1.5rem;
+      background: linear-gradient(90deg, rgba(230, 184, 106, .06), transparent);
+    }
+    .stat b {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 4.8rem;
+      display: block;
+      line-height: .95;
+      color: var(--fg);
+    }
+    .stat span {
+      color: var(--mut);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .72rem;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+    }
+
+    /* FEATURE PRESENTATIONS (PROJECT POSTER CARDS) */
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 2rem;
+      perspective: 1200px;
+    }
+    .card {
+      position: relative;
+      background: linear-gradient(155deg, #11111a, #08080d);
+      border: 1px solid rgba(255, 255, 255, .09);
+      border-radius: 10px;
+      padding: 2.2rem;
+      overflow: hidden;
+      transform-style: preserve-3d;
+      transition: transform .18s ease-out, border-color .35s, box-shadow .35s;
+    }
+    .card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(480px circle at var(--mx, 50%) var(--my, 50%), rgba(230, 184, 106, .2), transparent 42%);
+      opacity: 0;
+      transition: opacity .3s;
+      pointer-events: none;
+    }
+    .card:hover {
+      border-color: var(--gold);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, .65), 0 0 35px rgba(230, 184, 106, .12);
+    }
+    .card:hover::before { opacity: 1; }
+    .card .reel-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .64rem;
+      letter-spacing: .26em;
+      color: var(--red);
+      text-transform: uppercase;
+      margin-bottom: .6rem;
+    }
+    .card .n {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 5.4rem;
+      color: rgba(255, 255, 255, .05);
+      position: absolute;
+      right: 1.4rem;
+      top: .4rem;
+      line-height: 1;
+      pointer-events: none;
+    }
+    .card h3 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2.4rem;
+      letter-spacing: .05em;
+      transform: translateZ(30px);
+    }
+    .card .stk {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .72rem;
+      color: var(--gold);
+      margin: .5rem 0 1.25rem;
+      line-height: 1.5;
+    }
+    .card ul {
+      list-style: none;
+      color: #bdb9b2;
+      font-size: .92rem;
+      line-height: 1.65;
+      font-weight: 300;
+    }
+    .card li {
+      padding-left: 1.15rem;
+      position: relative;
+      margin-bottom: .6rem;
+    }
+    .card li::before { content: '▸'; position: absolute; left: 0; color: var(--red); }
+    .card-links {
+      display: flex;
+      gap: .75rem;
+      flex-wrap: wrap;
+      margin-top: 1.4rem;
+    }
+    .card .lk {
+      display: inline-block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .74rem;
+      letter-spacing: .14em;
+      color: var(--gold);
+      border: 1px solid var(--gold);
+      padding: .5rem 1.05rem;
+      border-radius: 4px;
+      transition: .25s;
+    }
+    .card .lk.solid { background: var(--gold); color: #050507; font-weight: 600; }
+    .card .lk:hover { background: var(--gold); color: #050507; transform: translateY(-2px); }
+
+    /* REPO VAULT */
+    .repos {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 1.2rem;
+    }
+    .repo {
+      position: relative;
+      padding: 1.5rem;
+      border-radius: 10px;
+      background: #0b0b10;
+      overflow: hidden;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .82rem;
+      isolation: isolate;
+      transition: transform .3s, color .3s;
+    }
+    .repo::before {
+      content: '';
+      position: absolute;
+      inset: -2px;
+      z-index: -2;
+      background: conic-gradient(from 0deg, transparent 0 72%, var(--gold), transparent);
+      animation: spin 5s linear infinite;
+    }
+    .repo::after {
+      content: '';
+      position: absolute;
+      inset: 1px;
+      background: #0b0b10;
+      border-radius: 9px;
+      z-index: -1;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .repo:hover { transform: translateY(-8px) scale(1.03); color: var(--gold); }
+    .repo b {
+      display: block;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.7rem;
+      letter-spacing: .06em;
+      color: var(--fg);
+      margin-bottom: .25rem;
+    }
+    .repo span { color: var(--mut); font-size: .76rem; }
+
+    /* SKILLS / THE ARSENAL */
+    .sk {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+    }
+    .sg {
+      position: relative;
+      border: 1px solid rgba(255, 255, 255, .09);
+      border-radius: 10px;
+      padding: 1.7rem;
+      background: linear-gradient(160deg, #0e0e16, #08080c);
+      overflow: hidden;
+    }
+    .sg h4 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.65rem;
+      color: var(--gold);
+      letter-spacing: .09em;
+      margin-bottom: 1rem;
+    }
+    .chips { display: flex; flex-wrap: wrap; gap: .5rem; }
+    .chips span {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .74rem;
+      border: 1px solid rgba(255, 255, 255, .15);
+      border-radius: 4px;
+      padding: .38rem .8rem;
+      background: rgba(255, 255, 255, .02);
+      transition: .25s;
+    }
+    .chips span:hover {
+      background: var(--gold);
+      color: #050507;
+      border-color: var(--gold);
+      transform: translateY(-4px);
+    }
+
+    /* TIMELINE */
+    .tl {
+      border-left: 1px solid rgba(230, 184, 106, .35);
+      margin-left: .6rem;
+      padding-left: 2.6rem;
+      display: grid;
+      gap: 3rem;
+    }
+    .tl .it { position: relative; }
+    .tl .it::before {
+      content: '';
+      position: absolute;
+      left: -3rem;
+      top: .45rem;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 22px var(--gold);
+    }
+    .tl small {
+      color: var(--gold);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .74rem;
+      letter-spacing: .16em;
+    }
+    .tl h3 { font-family: 'Bebas Neue', sans-serif; font-size: 2.15rem; margin-top: .25rem; letter-spacing: .04em; }
+    .tl p { color: #b2aeb7; font-weight: 300; margin-top: .45rem; line-height: 1.7; max-width: 720px; }
+
+    /* CONTACT / POST-CREDITS */
+    #contact {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+    #contact h2 { font-size: clamp(4rem, 13vw, 11.5rem); margin-bottom: 1.5rem; }
+    .mail {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(1.5rem, 4vw, 3.3rem);
+      letter-spacing: .06em;
+      border-bottom: 2px solid var(--gold);
+      padding-bottom: .3rem;
+      transition: .3s;
+    }
+    .mail:hover { color: var(--gold); letter-spacing: .11em; }
+    .btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.3rem;
+      justify-content: center;
+      margin-top: 2.8rem;
+    }
+    .btn {
+      position: relative;
+      overflow: hidden;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.65rem;
+      letter-spacing: .14em;
+      padding: .9rem 2.4rem;
+      border: 1px solid var(--gold);
+      border-radius: 99px;
+      transition: transform .2s, color .3s;
+      display: inline-block;
+      z-index: 0;
+    }
+    .btn::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: var(--gold);
+      transform: translateY(102%);
+      transition: transform .4s cubic-bezier(.7, 0, .2, 1);
+      z-index: -1;
+    }
+    .btn:hover { color: #050507; }
+    .btn:hover::before { transform: none; }
+    .soc {
+      display: flex;
+      gap: 2rem;
+      margin-top: 2.4rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .82rem;
+      letter-spacing: .24em;
+      color: var(--mut);
+    }
+    .soc a:hover { color: var(--gold); }
+
+    /* Billing Block End Credits */
+    footer {
+      text-align: center;
+      padding: 2.5rem 6vw calc(var(--bar-h) + 2.5rem);
+      border-top: 1px solid rgba(255, 255, 255, .07);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .68rem;
+      letter-spacing: .26em;
+      color: #6f6d78;
+      text-transform: uppercase;
+      line-height: 2;
+    }
+    footer b { color: var(--gold); font-weight: 500; }
+
+    /* Light Sweep Beam on Cards & Click Ripple */
+    .beam {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(108deg, transparent 38%, rgba(230, 184, 106, .08) 50%, transparent 62%);
+      transform: translateX(-100%);
+      animation: bm 7s infinite;
+      pointer-events: none;
+    }
+    @keyframes bm { 65%, 100% { transform: translateX(100%); } }
+    .rip {
+      position: fixed;
+      border: 1.5px solid var(--gold);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 250;
+      transform: translate(-50%, -50%);
+      animation: rp .85s ease-out forwards;
+    }
+    @keyframes rp {
+      from { width: 0; height: 0; opacity: .9; }
+      to { width: 170px; height: 170px; opacity: 0; }
+    }
+
+    @media (max-width: 900px) {
+      :root { --bar-h: 4.5vh; }
+      .hero-grid, .about { grid-template-columns: 1fr; }
+      .viewfinder { justify-self: start; margin-top: 1rem; }
+      nav ul, .chapters, .hud-hide { display: none; }
+      body, button { cursor: auto; }
+      #cur, #curd { display: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+      .rv { opacity: 1; transform: none; filter: none; }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- SMPTE 35mm Countdown Preloader -->
+  <div id="loader">
+    <div class="shutter top"></div>
+    <div class="shutter bot"></div>
+    <div class="leader-core">
+      <div class="leader-ring"></div>
+      <div class="leader-sweep"></div>
+      <div class="leader-cross-h"></div>
+      <div class="leader-cross-v"></div>
+      <div id="count">3</div>
+      <div class="leader-meta">REEL 01 // 24FPS // 2.39:1 ANAMORPHIC</div>
+      <button class="skip-btn" id="skipIntro" type="button">SKIP INTRO ▸</button>
+    </div>
+  </div>
+
+  <!-- Cinema Overlays -->
+  <canvas id="bg"></canvas>
+  <div class="projector-beam"></div>
+  <div class="anamorphic-flare" id="flare"></div>
+  <canvas id="film"></canvas>
+  <div class="vignette"></div>
+  <div id="prog"></div>
+  <div id="cur"></div>
+  <div id="curd"></div>
+
+  <!-- 2.39:1 Cinema Letterbox Bars with Live Camera HUD -->
+  <div class="bars t">
+    <div class="hud-group">
+      <span><i class="rec-dot"></i>REC</span>
+      <span id="timecode">00:00:00:00</span>
+      <span class="hud-hide">24 FPS</span>
+    </div>
+    <div class="hud-group">
+      <span class="hud-gold" id="sceneHud">SCENE 01 / 06 — OPENING</span>
+      <span class="hud-hide">ANAMORPHIC 2.39:1</span>
+    </div>
+  </div>
+  <div class="bars b">
+    <div class="hud-group">
+      <span>HYDERABAD · IN</span>
+      <span class="hud-hide">ISO 800 · f/1.4</span>
+    </div>
+    <div class="hud-group">
+      <button class="sound-btn" id="soundToggle" type="button">AMBIENCE: OFF</button>
+      <span class="hud-hide">DIRECTOR'S CUT © 2026</span>
+    </div>
+  </div>
+
+  <!-- Navigation -->
+  <nav>
+    <a class="logo" href="#hero">CSSK <em>DIRECTOR'S CUT</em></a>
+    <ul>
+      <li><a href="#about">Prologue</a></li>
+      <li><a href="#projects">Features</a></li>
+      <li><a href="#skills">Arsenal</a></li>
+      <li><a href="#journey">Timeline</a></li>
+      <li><a href="#contact">Credits</a></li>
+    </ul>
+  </nav>
+
+  <!-- Chapter Reel Jump Bar -->
+  <aside class="chapters" aria-label="Scene chapters">
+    <a href="#hero" data-sc="hero" class="active"><span>01</span><i></i></a>
+    <a href="#about" data-sc="about"><span>02</span><i></i></a>
+    <a href="#projects" data-sc="projects"><span>03</span><i></i></a>
+    <a href="#skills" data-sc="skills"><span>04</span><i></i></a>
+    <a href="#journey" data-sc="journey"><span>05</span><i></i></a>
+    <a href="#contact" data-sc="contact"><span>06</span><i></i></a>
+  </aside>
+
+  <!-- SCENE 01: HERO -->
+  <section id="hero" data-scene="SCENE 01 / 06 — OPENING">
+    <div class="hero-grid">
+      <div class="hero-txt">
+        <div class="billing-top">
+          <span>A BACKEND ENGINEER'S STORY · HYDERABAD</span>
+          <span class="pill">OPEN TO ROLES</span>
+        </div>
+        <h1 id="h1">
+          <span class="l"><i class="chromatic">Chenchu</i></span>
+          <span class="l"><i class="outline">Siva Sai Krishna</i></span>
+        </h1>
+        <div class="role" id="role"></div>
+        <p class="tag">
+          Java, Spring Boot &amp; MERN developer who builds tested, secured, containerized systems.<br>
+          I turn real-world requirements into clean REST APIs, reliable databases, and simple, maintainable code.
+        </p>
+        <div class="hero-actions">
+          <a class="cta-film primary" href="#projects">WATCH FEATURES ▸</a>
+          <a class="cta-film" href="https://github.com/Sai12347" target="_blank" rel="noopener noreferrer">GITHUB ↗</a>
+          <a class="cta-film" href="https://linkedin.com/in/siva-sai-krishna-580045275" target="_blank" rel="noopener noreferrer">LINKEDIN ↗</a>
+        </div>
+      </div>
+
+      <div class="viewfinder" id="vfCard">
+        <span class="vf-corner vf-tl"></span>
+        <span class="vf-corner vf-tr"></span>
+        <span class="vf-corner vf-bl"></span>
+        <span class="vf-corner vf-br"></span>
+        <div class="vf-photo">
+          <img src="profile_suit.jpg" alt="Chenchu Siva Sai Krishna">
+        </div>
+        <div class="vf-hud">
+          <span><b>AF-C</b> · PORTRAIT</span>
+          <span>35MM · f/1.4</span>
+        </div>
+      </div>
+    </div>
+    <div class="scroll-cue">SCROLL TO PLAY</div>
+  </section>
+
+  <!-- 35MM FILM STRIP MARQUEE -->
+  <div class="filmstrip">
+    <div class="sprockets"></div>
+    <div class="marq">
+      <div id="mq"></div>
+      <div id="mq2" class="rev"></div>
+    </div>
+    <div class="sprockets"></div>
+  </div>
+
+  <!-- SCENE 02: PROLOGUE -->
+  <section id="about" data-scene="SCENE 02 / 06 — THE PROLOGUE">
+    <div class="scene-tag">Scene 02 — Prologue</div>
+    <h2 class="rv">The Origin<br>Story</h2>
+    <div class="about">
+      <div class="about-copy rv">
+        <div class="serif-sub">"Every reliable system starts with clear fundamentals and disciplined craft."</div>
+        <p>
+          Software Engineering graduate (Integrated M.Tech, VIT-AP, 2026) with strong CS fundamentals and Java
+          expertise. I build full-stack and backend systems with Java, Spring Boot, Node.js, Express, MongoDB, MySQL,
+          REST APIs, Docker, and AWS — writing tested, documented code, root-causing application-level issues, and
+          choosing simple, maintainable solutions. Currently training as a Java Full Stack developer in Hyderabad and
+          available for on-site roles.
+        </p>
+      </div>
+      <div class="stats rv">
+        <div class="stat"><b data-to="4">0</b><span>Feature Projects Shipped</span></div>
+        <div class="stat"><b data-to="40" data-suf="%">0</b><span>Latency Cut via Caching (InfoQuest)</span></div>
+        <div class="stat"><b data-to="7.5" data-dec="1">0</b><span>CGPA · VIT-AP University</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCENE 03: FEATURE PRESENTATIONS -->
+  <section id="projects" data-scene="SCENE 03 / 06 — FEATURE PRESENTATIONS">
+    <div class="scene-tag">Scene 03 — Feature Presentations</div>
+    <h2 class="rv">Selected<br>Work</h2>
+    <div class="cards">
+      <article class="card rv">
+        <div class="reel-label">● NOW SHOWING · REEL 01</div>
+        <div class="n">01</div>
+        <h3>CodeSystem</h3>
+        <div class="stk">MongoDB · Express.js · React 18 · Node.js · TypeScript · Docker</div>
+        <ul>
+          <li>Full-stack MERN DSA learning platform with JWT cookie auth, Helmet, tiered rate limiting, Zod validation,
+            and MongoDB/Mongoose persistence.</li>
+          <li>1,580 lazy-loaded coding problems with a 13-language hybrid judge, interactive algorithm visualizer,
+            bookmarks, drafts, and public leaderboard.</li>
+          <li>54 automated tests (Node test runner, mongodb-memory-server integration, security suite, Vitest) with
+            GitHub Actions CI and Docker Compose.</li>
+          <li>Live Gemini AI DSA tutor and 90% smaller initial JS bundle via route &amp; topic code splitting.</li>
+        </ul>
+        <div class="card-links">
+          <a class="lk solid" href="https://codesystem.onrender.com" target="_blank" rel="noopener noreferrer">LIVE DEMO ↗</a>
+          <a class="lk" href="https://github.com/Sai12347/CodeSystem" target="_blank" rel="noopener noreferrer">VIEW REPO ↗</a>
+        </div>
+      </article>
+
+      <article class="card rv">
+        <div class="reel-label">● FEATURE · REEL 02</div>
+        <div class="n">02</div>
+        <h3>InfoQuest API</h3>
+        <div class="stk">Java · REST · AWS DynamoDB · S3 · JUnit</div>
+        <ul>
+          <li>Information retrieval API integrating Wikipedia with robust error handling for failed calls and malformed
+            JSON.</li>
+          <li>Caching strategy that reduced response latency by 40%.</li>
+          <li>JUnit tests for parsing logic and edge cases; GitHub Actions CI on every commit.</li>
+        </ul>
+      </article>
+
+      <article class="card rv">
+        <div class="reel-label">● FEATURE · REEL 03</div>
+        <div class="n">03</div>
+        <h3>BeFit</h3>
+        <div class="stk">Daily Diet Adjustment System · REST · JSON</div>
+        <ul>
+          <li>RESTful API managing user nutrition data and meal plans with clean, efficient data models.</li>
+          <li>Authentication and authorization protecting sensitive health profiles.</li>
+        </ul>
+        <div class="card-links">
+          <a class="lk" href="https://github.com/Sai12347/BeFit" target="_blank" rel="noopener noreferrer">VIEW REPO ↗</a>
+        </div>
+      </article>
+
+      <article class="card rv">
+        <div class="reel-label">● FEATURE · REEL 04</div>
+        <div class="n">04</div>
+        <h3>Bank Portfolio</h3>
+        <div class="stk">Java · JDBC · MySQL · Stored Procedures</div>
+        <ul>
+          <li>Backend aggregating large-scale customer financial records.</li>
+          <li>Complex SQL joins and reusable stored procedures via JDBC for faster reporting and dashboards.</li>
+          <li>Extended and refactored modules cleanly without breaking existing functionality.</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <!-- VAULT -->
+  <section id="repos" style="min-height:auto" data-scene="SCENE 03B / 06 — THE VAULT">
+    <div class="scene-tag">Scene 03B — The Film Vault</div>
+    <h2 class="rv">GitHub<br>Archives</h2>
+    <div class="repos rv">
+      <a class="repo" href="https://github.com/Sai12347/CodeSystem" target="_blank" rel="noopener noreferrer"><b>CodeSystem</b><span>MERN DSA learning platform</span></a>
+      <a class="repo" href="https://github.com/Sai12347/BeFit" target="_blank" rel="noopener noreferrer"><b>BeFit</b><span>Diet adjustment app</span></a>
+      <a class="repo" href="https://github.com/Sai12347/BharatBazaar" target="_blank" rel="noopener noreferrer"><b>BharatBazaar</b><span>github.com/Sai12347</span></a>
+      <a class="repo" href="https://github.com/Sai12347/SwarajConstructions" target="_blank" rel="noopener noreferrer"><b>SwarajConstructions</b><span>github.com/Sai12347</span></a>
+    </div>
+  </section>
+
+  <!-- SCENE 04: THE ARSENAL -->
+  <section id="skills" data-scene="SCENE 04 / 06 — THE ARSENAL">
+    <div class="scene-tag">Scene 04 — Technical Craft</div>
+    <h2 class="rv">The<br>Arsenal</h2>
+    <div class="sk">
+      <div class="sg rv">
+        <h4>Languages</h4>
+        <div class="chips">
+          <span>Java</span><span>Python</span><span>SQL</span><span>JavaScript</span><span>TypeScript</span><span>HTML5</span><span>CSS3</span><span>Bash</span>
+        </div>
+      </div>
+      <div class="sg rv">
+        <h4>Backend &amp; APIs</h4>
+        <div class="chips">
+          <span>REST</span><span>Spring Boot</span><span>JDBC</span><span>Node.js</span><span>Express.js</span><span>JWT</span><span>Zod</span><span>JSON</span><span>XML</span>
+        </div>
+      </div>
+      <div class="sg rv">
+        <h4>Cloud &amp; DevOps</h4>
+        <div class="chips">
+          <span>AWS S3</span><span>DynamoDB</span><span>EC2</span><span>Docker</span><span>Compose</span><span>Nginx</span><span>Prometheus</span><span>Grafana</span>
+        </div>
+      </div>
+      <div class="sg rv">
+        <h4>Databases</h4>
+        <div class="chips">
+          <span>MySQL</span><span>MongoDB</span><span>DynamoDB</span><span>Indexing</span><span>Stored Procedures</span>
+        </div>
+      </div>
+      <div class="sg rv">
+        <h4>Testing</h4>
+        <div class="chips">
+          <span>JUnit</span><span>Vitest</span><span>Node Test</span><span>Postman</span><span>Log Analysis</span><span>Root Cause Analysis</span>
+        </div>
+      </div>
+      <div class="sg rv">
+        <h4>Tools</h4>
+        <div class="chips">
+          <span>Git</span><span>GitHub Actions</span><span>Maven</span><span>Linux</span><span>Code Reviews</span><span>Agile</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCENE 05: TIMELINE -->
+  <section id="journey" data-scene="SCENE 05 / 06 — THE TIMELINE">
+    <div class="scene-tag">Scene 05 — Production Log</div>
+    <h2 class="rv">The<br>Journey</h2>
+    <div class="tl">
+      <div class="it rv">
+        <small>AUG 2026 – PRESENT</small>
+        <h3>Java Full Stack Trainee · Codegnan IT Solutions</h3>
+        <p>Building and debugging full-stack modules with Core Java, REST APIs, MySQL, React, and TypeScript. Testing
+          with Postman, Git/GitHub workflows, and mentor-led code reviews.</p>
+      </div>
+      <div class="it rv">
+        <small>AUG 2021 – JUN 2026</small>
+        <h3>Integrated M.Tech, Software Engineering · VIT-AP</h3>
+        <p>CGPA 7.5/10. Core focus in Data Structures &amp; Algorithms, OOP, DBMS, and Operating Systems.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCENE 06: CONTACT / POST-CREDITS -->
+  <section id="contact" data-scene="SCENE 06 / 06 — POST-CREDITS">
+    <div class="scene-tag">Scene 06 — Post-Credits</div>
+    <h2 class="rv">Let's<br>Build</h2>
+    <a class="mail" href="mailto:krishnasivasai1@gmail.com">krishnasivasai1@gmail.com</a>
+    <div class="btns">
+      <a class="btn mag" href="https://github.com/Sai12347" target="_blank" rel="noopener noreferrer">GITHUB</a>
+      <a class="btn mag" href="https://linkedin.com/in/siva-sai-krishna-580045275" target="_blank" rel="noopener noreferrer">LINKEDIN</a>
+      <a class="btn mag" href="https://github.com/Sai12347?tab=repositories" target="_blank" rel="noopener noreferrer">ALL REPOS</a>
+    </div>
+    <div class="soc">
+      <a href="tel:+918688284366">+91 86882 84366</a>
+    </div>
+  </section>
+
+  <footer>
+    WRITTEN, DIRECTED &amp; ENGINEERED BY <b>CHENCHU SIVA SAI KRISHNA</b><br>
+    SHOT IN HYDERABAD · 2.39:1 ANAMORPHIC · © 2026 · FIN
+  </footer>
+
+  <script>
+    // 1. SMPTE 35mm Countdown Preloader (3 -> 2 -> 1 -> Open Shutters)
+    const loader = document.getElementById('loader');
+    const cEl = document.getElementById('count');
+    let countdown = 3;
+    let loaderClosed = false;
+    function closeLoader() {
+      if (loaderClosed) return;
+      loaderClosed = true;
+      loader.classList.add('done');
+    }
+    const cdTimer = setInterval(() => {
+      countdown -= 1;
+      if (countdown <= 0) {
+        cEl.textContent = '▶';
+        clearInterval(cdTimer);
+        setTimeout(closeLoader, 280);
+      } else {
+        cEl.textContent = countdown;
+      }
+    }, 520);
+    document.getElementById('skipIntro').addEventListener('click', () => {
+      clearInterval(cdTimer);
+      closeLoader();
+    });
+
+    // 2. Live 24FPS Cinema Timecode HUD
+    const tcEl = document.getElementById('timecode');
+    const startTs = performance.now();
+    function pad(v) { return String(v).padStart(2, '0'); }
+    setInterval(() => {
+      const elapsed = Math.floor((performance.now() - startTs) / 1000);
+      const frames = Math.floor(((performance.now() - startTs) % 1000) / (1000 / 24));
+      const hrs = Math.floor(elapsed / 3600);
+      const mins = Math.floor((elapsed % 3600) / 60);
+      const secs = elapsed % 60;
+      tcEl.textContent = `${pad(hrs)}:${pad(mins)}:${pad(secs)}:${pad(frames)}`;
+    }, 83);
+
+    // 3. Optional Subtle Web Audio Cinema Projector Ambience
+    let audioCtx = null, humGain = null, isSoundOn = false;
+    const soundBtn = document.getElementById('soundToggle');
+    soundBtn.addEventListener('click', () => {
+      if (!audioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        audioCtx = new AC();
+        const osc = audioCtx.createOscillator();
+        const osc2 = audioCtx.createOscillator();
+        const filter = audioCtx.createBiquadFilter();
+        humGain = audioCtx.createGain();
+        osc.type = 'sawtooth';
+        osc.frequency.value = 48;
+        osc2.type = 'sine';
+        osc2.frequency.value = 96;
+        filter.type = 'lowpass';
+        filter.frequency.value = 140;
+        humGain.gain.value = 0.0001;
+        osc.connect(filter);
+        osc2.connect(filter);
+        filter.connect(humGain);
+        humGain.connect(audioCtx.destination);
+        osc.start();
+        osc2.start();
+      }
+      isSoundOn = !isSoundOn;
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      humGain.gain.setTargetAtTime(isSoundOn ? 0.025 : 0.0001, audioCtx.currentTime, 0.2);
+      soundBtn.textContent = isSoundOn ? 'AMBIENCE: ON' : 'AMBIENCE: OFF';
+      soundBtn.classList.toggle('on', isSoundOn);
+    });
+
+    // 4. Reticle Cursor + Anamorphic Flare Tracking
+    const cur = document.getElementById('cur'), cd = document.getElementById('curd'), flare = document.getElementById('flare');
+    let mx = innerWidth / 2, my = innerHeight / 2, cx = mx, cy = my;
+    addEventListener('mousemove', e => {
+      mx = e.clientX;
+      my = e.clientY;
+      cd.style.left = mx + 'px';
+      cd.style.top = my + 'px';
+      flare.style.top = (25 + (my / Math.max(1, innerHeight)) * 50) + '%';
+    });
+    (function loopCursor() {
+      cx += (mx - cx) * .16;
+      cy += (my - cy) * .16;
+      cur.style.left = cx + 'px';
+      cur.style.top = cy + 'px';
+      requestAnimationFrame(loopCursor);
+    })();
+    document.querySelectorAll('a, button, .card, .chips span').forEach(el => {
+      el.addEventListener('mouseenter', () => cur.classList.add('big'));
+      el.addEventListener('mouseleave', () => cur.classList.remove('big'));
+    });
+
+    // 5. Scroll Progress + Live Scene HUD & Chapter Highlight
+    const sceneHud = document.getElementById('sceneHud');
+    const progEl = document.getElementById('prog');
+    const chapLinks = document.querySelectorAll('.chapters a');
+    const sections = document.querySelectorAll('section[data-scene]');
+    addEventListener('scroll', () => {
+      progEl.style.width = (scrollY / Math.max(1, document.body.scrollHeight - innerHeight)) * 100 + '%';
+    });
+    const sceneObs = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          sceneHud.textContent = e.target.dataset.scene;
+          const id = e.target.id === 'repos' ? 'projects' : e.target.id;
+          chapLinks.forEach(a => a.classList.toggle('active', a.dataset.sc === id));
+        }
+      });
+    }, { threshold: .35 });
+    sections.forEach(s => sceneObs.observe(s));
+
+    // 6. Role Typewriter
+    const roles = ['Java Backend Developer', 'MERN Stack · REST · Security', 'Spring Boot · Docker · AWS', 'Full Stack Engineer'];
+    let ri = 0, ci = 0, del = false;
+    const rEl = document.getElementById('role');
+    setTimeout(function typeRole() {
+      const w = roles[ri];
+      rEl.textContent = w.slice(0, ci);
+      if (!del && ci++ === w.length) { del = true; return setTimeout(typeRole, 1500); }
+      if (del && --ci < 0) { del = false; ci = 0; ri = (ri + 1) % roles.length; }
+      setTimeout(typeRole, del ? 32 : 75);
+    }, 2200);
+
+    // 7. 35mm Filmstrip Marquee
+    const w1 = ['Java', 'Spring Boot', 'Node.js', 'Express.js', 'MongoDB', 'MySQL', 'REST APIs', 'JWT', 'Zod'];
+    const w2 = ['React 18', 'TypeScript', 'Docker', 'AWS', 'DynamoDB', 'Nginx', 'GitHub Actions', 'Vitest', 'JUnit'];
+    const mk = a => [...a, ...a].map(w => `<span><i>◆</i>${w}</span>`).join('');
+    document.getElementById('mq').innerHTML = mk(w1);
+    document.getElementById('mq2').innerHTML = mk(w2);
+
+    // 8. Rack-Focus Reveal + Animated Counters + Title Scramble
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('in');
+        e.target.querySelectorAll('[data-to]').forEach(countNum);
+        io.unobserve(e.target);
+      }
+    }), { threshold: .14 });
+    document.querySelectorAll('.rv').forEach(e => io.observe(e));
+
+    function countNum(el) {
+      const to = +el.dataset.to, d = +(el.dataset.dec || 0), s = el.dataset.suf || '';
+      let st = null;
+      (function anim(t) {
+        st ??= t;
+        const p = Math.min((t - st) / 1500, 1);
+        el.textContent = (to * (1 - Math.pow(1 - p, 3))).toFixed(d) + s;
+        if (p < 1) requestAnimationFrame(anim);
+      })(performance.now());
+    }
+
+    const rnd = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#';
+    function scramble(el) {
+      const t = el.dataset.t;
+      let f = 0;
+      const i = setInterval(() => {
+        el.innerHTML = [...t].map((c, k) => c === '\n' ? '<br>' : k < f / 2 ? c : rnd[Math.random() * rnd.length | 0]).join('');
+        if (++f > t.length * 2) clearInterval(i);
+      }, 30);
+    }
+    const so = new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) { scramble(e.target); so.unobserve(e.target); }
+    }), { threshold: .45 });
+    document.querySelectorAll('h2').forEach(h => {
+      h.dataset.t = h.innerHTML.replace(/<br\s*\/?>/gi, '\n');
+      so.observe(h);
+    });
+
+    // 9. 3D Poster Card Tilt + Spotlight + Hero Parallax + Magnetic Buttons
+    document.querySelectorAll('.card').forEach(c => {
+      const b = document.createElement('div');
+      b.className = 'beam';
+      c.appendChild(b);
+      c.addEventListener('mousemove', e => {
+        const r = c.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+        c.style.setProperty('--mx', x + 'px');
+        c.style.setProperty('--my', y + 'px');
+        c.style.transform = `rotateY(${(x / r.width - .5) * 11}deg) rotateX(${-(y / r.height - .5) * 11}deg) scale(1.015)`;
+      });
+      c.addEventListener('mouseleave', () => c.style.transform = '');
+    });
+    document.querySelectorAll('.sg').forEach(c => {
+      const b = document.createElement('div');
+      b.className = 'beam';
+      c.appendChild(b);
+    });
+    const h1 = document.getElementById('h1');
+    addEventListener('mousemove', e => {
+      h1.style.transform = `rotateY(${(e.clientX / innerWidth - .5) * 7}deg) rotateX(${-(e.clientY / innerHeight - .5) * 7}deg)`;
+    });
+    document.querySelectorAll('.mag').forEach(b => {
+      b.addEventListener('mousemove', e => {
+        const r = b.getBoundingClientRect();
+        b.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * .28}px, ${(e.clientY - r.top - r.height / 2) * .35}px)`;
+      });
+      b.addEventListener('mouseleave', () => b.style.transform = '');
+    });
+    addEventListener('click', e => {
+      const r = document.createElement('div');
+      r.className = 'rip';
+      r.style.left = e.clientX + 'px';
+      r.style.top = e.clientY + 'px';
+      document.body.appendChild(r);
+      setTimeout(() => r.remove(), 850);
+    });
+
+    // 10. Volumetric Projector Dust & Bokeh Background Canvas
+    const cv = document.getElementById('bg'), g = cv.getContext('2d');
+    let W = 0, H = 0, motes = [], bokeh = [];
+    function resizeBg() {
+      W = cv.width = innerWidth;
+      H = cv.height = innerHeight;
+      motes = Array.from({ length: 160 }, () => ({
+        x: Math.random() * W,
+        y: Math.random() * H,
+        r: Math.random() * 1.8 + .4,
+        vx: (Math.random() - .5) * .25,
+        vy: Math.random() * .35 + .08,
+        gold: Math.random() > .62
+      }));
+      bokeh = Array.from({ length: 12 }, () => ({
+        x: Math.random() * W,
+        y: Math.random() * H,
+        r: Math.random() * 110 + 55,
+        vx: (Math.random() - .5) * .18,
+        vy: (Math.random() - .5) * .15,
+        hue: Math.random() > .45 ? '230,184,106' : '229,72,77',
+        a: Math.random() * .055 + .02
+      }));
+    }
+    resizeBg();
+    addEventListener('resize', resizeBg);
+    (function drawBg() {
+      g.fillStyle = '#040406';
+      g.fillRect(0, 0, W, H);
+      for (const b of bokeh) {
+        b.x += b.vx; b.y += b.vy;
+        if (b.x < -b.r) b.x = W + b.r;
+        if (b.x > W + b.r) b.x = -b.r;
+        if (b.y < -b.r) b.y = H + b.r;
+        if (b.y > H + b.r) b.y = -b.r;
+        const grad = g.createRadialGradient(b.x, b.y, 0, b.x, b.y, b.r);
+        grad.addColorStop(0, `rgba(${b.hue},${b.a})`);
+        grad.addColorStop(1, 'rgba(0,0,0,0)');
+        g.fillStyle = grad;
+        g.beginPath();
+        g.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+        g.fill();
+      }
+      for (const m of motes) {
+        m.x += m.vx + (mx - W / 2) * .00009;
+        m.y += m.vy;
+        if (m.y > H) m.y = 0;
+        if (m.x > W) m.x = 0;
+        if (m.x < 0) m.x = W;
+        g.fillStyle = m.gold ? 'rgba(230,184,106,.75)' : 'rgba(244,239,230,.45)';
+        g.fillRect(m.x, m.y, m.r, m.r);
+      }
+      requestAnimationFrame(drawBg);
+    })();
+
+    // 11. 35mm Film Grain & Occasional Subtle Vertical Scratch Overlay
+    const fcv = document.getElementById('film'), fg = fcv.getContext('2d');
+    let FW = 0, FH = 0, filmFrame = 0;
+    function resizeFilm() {
+      FW = fcv.width = Math.ceil(innerWidth / 3);
+      FH = fcv.height = Math.ceil(innerHeight / 3);
+    }
+    resizeFilm();
+    addEventListener('resize', resizeFilm);
+    (function drawFilm() {
+      if (++filmFrame % 3 === 0) {
+        fg.clearRect(0, 0, FW, FH);
+        for (let i = 0; i < 420; i++) {
+          const x = Math.random() * FW;
+          const y = Math.random() * FH;
+          const a = Math.random() * .22;
+          fg.fillStyle = `rgba(255,248,235,${a})`;
+          fg.fillRect(x, y, 1, 1);
+        }
+        if (Math.random() > .94) {
+          const sx = Math.random() * FW;
+          fg.strokeStyle = 'rgba(255,244,220,.14)';
+          fg.lineWidth = .6;
+          fg.beginPath();
+          fg.moveTo(sx, 0);
+          fg.lineTo(sx + (Math.random() - .5) * 4, FH);
+          fg.stroke();
+        }
+      }
+      requestAnimationFrame(drawFilm);
+    })();
+  </script>
+</body>
+
 </html>
